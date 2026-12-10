@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>موعد مع الملك · مواقيت الصلاة 2027 على رزنامتك</title>
+<style>
+@font-face{font-family:Cairo;src:url(Cairo.ttf);font-weight:200 1000}
+*{box-sizing:border-box;margin:0}
+body{font-family:Cairo,system-ui,sans-serif;background:#f5f1ea;color:#1d2433;min-height:100vh;display:flex;justify-content:center;padding:28px 18px 40px}
+main{width:100%;max-width:460px}
+.tag{display:inline-block;background:#e3eadf;color:#2f6b4f;font-weight:800;font-size:14px;padding:4px 14px;border-radius:99px}
+h1{font-size:40px;font-weight:900;line-height:1.25;margin:14px 0 8px}
+.lead{font-size:18px;color:#5a6070;line-height:1.75}
+.card{background:#fff;border-radius:22px;padding:22px;margin-top:22px;box-shadow:0 6px 24px #0000000f}
+label{display:block;font-size:15px;color:#7b8194;font-weight:800;margin-bottom:8px}
+select{width:100%;appearance:none;-webkit-appearance:none;font-family:inherit;font-size:20px;font-weight:800;color:#1d2433;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%231d2433' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat left 16px center;border:2px solid #d9d4cb;border-radius:14px;padding:12px 16px}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;padding:16px;border-radius:14px;font-size:19px;font-weight:900;text-decoration:none;color:#fff;background:#c4553b}
+.b.g{background:#1d2433}.b.f{background:#fff;color:#1d2433;border:2px solid #d9d4cb;font-size:16px;padding:12px}
+.b small{font-weight:700;opacity:.8;font-size:14px}
+.how{margin-top:22px}
+.how h2{font-size:18px;font-weight:900;margin-bottom:10px}
+.how li{font-size:16px;color:#5a6070;line-height:1.8;margin-inline-start:18px}
+.blk{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.blk span{background:#fff;border-radius:10px;padding:6px 10px;font-size:14px;font-weight:800}
+.note{font-size:13px;color:#9a9fae;margin-top:18px;line-height:1.7;text-align:center}
+</style></head><body><main>
+<span class="tag">مجاني · 2027</span>
+<h1>موعد مع الملك</h1>
+<p class="lead">مواقيت الصلاة الخمس لسنة 2027 كاملة تنزل على رزنامة جوالك بضغطة. لما تحدد اجتماع، تشوف وقت الصلاة محجوز قدامك.</p>
+<div class="card">
+<label for="city">مدينتك</label>
+<select id="city"><option value="kuwait">الكويت</option><option value="riyadh">الرياض</option><option value="jeddah">جدة</option><option value="makkah">مكة المكرمة</option><option value="madinah">المدينة المنورة</option><option value="dammam">الدمام</option><option value="dubai">دبي</option><option value="abudhabi">أبوظبي</option><option value="doha">الدوحة</option><option value="manama">المنامة</option><option value="muscat">مسقط</option><option value="amman">عمّان</option><option value="cairo">القاهرة</option><option value="baghdad">بغداد</option><option value="istanbul">إسطنبول</option><option value="london">لندن</option><option value="manchester">مانشستر</option><option value="paris">باريس</option><option value="toronto">تورونتو</option><option value="newyork">نيويورك</option></select>
+<a class="b" id="apple" href="#">أضفها لرزنامة آيفون وماك</a>
+<a class="b g" id="google" href="#" target="_blank" rel="noopener">أضفها لرزنامة جوجل <small>(من الكمبيوتر)</small></a>
+<a class="b f" id="file" href="#" download>نزّل الملف (أندرويد وأوتلوك)</a>
+</div>
+<div class="how">
+<h2>شنو بيصير؟</h2>
+<ul>
+<li>كل صلاة موعد اسمه «موعد مع الملك»، يبدأ قبل الأذان بـ5 دقايق.</li>
+<li>الموعد محجوز، فأي أحد يشوف وقتك يعرف إنك مشغول.</li>
+<li>لو صار تعديل بالمواقيت، يوصلك بروحه (بالزرين الأولين).</li>
+</ul>
+<div class="blk"><span>الفجر 30 د</span><span>الظهر 30 د</span><span>العصر 30 د</span><span>المغرب 15 د</span><span>العشاء 20 د</span></div>
+</div>
+<p class="note">بالآيفون: اضغط الزر الأول ثم «اشتراك». بجوجل: الإضافة بالرابط تشتغل من الكمبيوتر، وبالأندرويد نزّل الملف وافتحه.</p>
+</main>
+<script>
+var s=document.getElementById('city');
+var q=new URLSearchParams(location.search).get('city');if(q&&s.querySelector('option[value="'+q+'"]'))s.value=q;
+function upd(){
+ var path=location.pathname.replace(/[^/]*$/,'')+'ics/'+s.value+'-2027.ics';
+ var https=location.protocol+'//'+location.host+path;
+ var web='webcal://'+location.host+path;
+ document.getElementById('apple').href=web;
+ document.getElementById('google').href='https://calendar.google.com/calendar/render?cid='+encodeURIComponent(web);
+ var f=document.getElementById('file');f.href='ics/'+s.value+'-2027.ics';
+}
+s.onchange=upd;upd();
+if(/android/i.test(navigator.userAgent)){var f=document.getElementById('file');f.className='b';f.parentNode.insertBefore(f,document.getElementById('apple'));}
+</script>
+</body></html>
